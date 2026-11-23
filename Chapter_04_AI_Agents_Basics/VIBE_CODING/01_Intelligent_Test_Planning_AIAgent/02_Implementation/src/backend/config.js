@@ -24,7 +24,9 @@ export function findEnvFile(startDir) {
   }
 }
 
-export const ENV_FILE = process.env.ENV_FILE || findEnvFile(APP_DIR);
+// ENV_FILE=none skips .env loading entirely (used by the mocked test run).
+const envFileSetting = process.env.ENV_FILE;
+export const ENV_FILE = envFileSetting === 'none' ? null : (envFileSetting || findEnvFile(APP_DIR));
 if (ENV_FILE) process.loadEnvFile(ENV_FILE);
 
 const trimUrl = (u) => (u || '').trim().replace(/\/+$/, '');

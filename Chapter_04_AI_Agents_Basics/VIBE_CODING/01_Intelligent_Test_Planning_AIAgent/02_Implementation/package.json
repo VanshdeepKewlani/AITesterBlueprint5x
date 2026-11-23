@@ -7,7 +7,7 @@
     "start": "node src/backend/start.js",
     "build": "vite build",
     "sync-template": "node scripts/sync-template.js",
-    "test": "ENV_FILE=/dev/null node --test src/backend/*.test.js",
+    "test": "node --import ./src/backend/test-setup.js --test src/backend/*.test.js",
     "deploy": "npm run sync-template && vercel deploy --prod"
   },
   "dependencies": {

@@ -25,10 +25,23 @@ async function call(url, init, label) {
   }
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Groq's free tier allows ~8000 tokens per minute per model. One long generation
+// can approach that, so wait out a 429 (using retry-after) instead of failing the user.
+async function callWithRetry(url, init, label, attempts = 2) {
+  for (let i = 1; ; i++) {
+    const res = await call(url, init, label);
+    if (res.status !== 429 || i === attempts) return res;
+    const secs = Number(res.headers.get('retry-after')) || 15;
+    await sleep(Math.min(secs, 20) * 1000 + 500);
+  }
+}
+
 function providerError(res, label) {
   if (res.status === 401 || res.status === 403) return new HttpError(401, `${label} rejected the API key.`);
   if (res.status === 404) return new HttpError(502, `${label}: model or endpoint not found.`);
-  if (res.status === 429) return new HttpError(429, `${label} rate limit reached. Try again shortly.`);
+  if (res.status === 429) return new HttpError(429, `${label} rate limit reached after retrying. Wait a minute and try again.`);
   return new HttpError(502, `${label} returned an error (HTTP ${res.status}).`);
 }
 
@@ -56,11 +69,11 @@ export async function testLlm(s, provider) {
 export async function chat(s, messages) {
   if (s.provider === 'groq') {
     if (!s.groqApiKey) throw new HttpError(400, 'Groq API key is not set. Add GROQ_API_KEY or switch to Ollama in Settings.');
-    const res = await call(`${GROQ}/chat/completions`, {
+    const res = await callWithRetry(`${GROQ}/chat/completions`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${s.groqApiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: s.groqModel, messages, temperature: 0, seed: SEED }),
-      signal: AbortSignal.timeout(120000),
+      body: JSON.stringify({ model: s.groqModel, messages, temperature: 0, seed: SEED, max_tokens: 8192, reasoning_effort: 'low' }),
+      signal: AbortSignal.timeout(180000),
     }, 'Groq.com');
     if (!res.ok) throw providerError(res, 'Groq.com');
     const text = (await res.json()).choices?.[0]?.message?.content;

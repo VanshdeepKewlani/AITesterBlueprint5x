@@ -34,6 +34,8 @@ npm start          # http://localhost:3000 (API + React on one port)
 npm test           # mocked backend tests (no real credentials loaded)
 ```
 
+`npm test` loads `src/backend/test-setup.js`, which sets `ENV_FILE=none` so the repo-root `.env` is skipped. It works the same on Windows and macOS/Linux.
+
 ## Configuration
 
 Settings come from two places, per request:
@@ -66,7 +68,7 @@ Change a default with `vercel env rm NAME production` + `vercel env add NAME pro
 ## Usage
 
 1. **Settings** (optional): load a `.env` or fill the fields, then **Test Connection** / **Test Groq.com** / **Test Local LLM**.
-2. **Main page**: type a Jira issue ID (e.g. `QA-123`) and press **Generate**. The plan shows the source issue link, provider/model, and a warning if any template section is missing.
+2. **Main page**: type a Jira issue ID (e.g. `KAN-2`) and press **Generate**. The plan shows the source issue link, provider/model, and a warning if any template section is missing.
 
 ## How generation works
 

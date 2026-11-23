@@ -13,9 +13,13 @@
 | 1 |      |                |                    |
 
 ## 3. Test Scenarios
-| ID | Priority | Type (pos/neg/boundary) | Scenario | Maps to (AC / gap) |
-|----|----------|-------------------------|----------|--------------------|
-| TS-1 | P0 |                       |          |                    |
+_Proposed testing activities, not confirmed requirements._
+
+Replace the single placeholder row below with your scenarios (at least 8 rows, at least two per Type). Do not keep the placeholder row.
+
+| ID | Priority | Type (pos/neg/boundary/edge) | Scenario | Maps to (AC / gap) | Test data | Expected result |
+|----|----------|------------------------------|----------|--------------------|-----------|-----------------|
+| TS-1 | P0 |                         |          |                    |           |                 |
 
 ## 4. Test Data & Environment
 - **Data:**
