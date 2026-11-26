@@ -18,6 +18,7 @@ Hands-on course material from **The Testing Academy** for testers moving into AI
   - [03 · Prompt Frameworks for QA: STAR, CLEAR, CRISP](#03--prompt-frameworks-for-qa-star-clear-crisp)
   - [03.1 · Reusable QA Prompt Templates](#031--reusable-qa-prompt-templates)
   - [03.2 · Context Files](#032--context-files)
+  - [03.3 · QA Daily Task Prompts](#033--qa-daily-task-prompts)
   - [04 · Jira Test Plan AI Agent (vibe-coded app)](#04--jira-test-plan-ai-agent-vibe-coded-app)
   - [05 · n8n Jira Test Plan Agent](#05--n8n-jira-test-plan-agent)
 - [Learnings](#-learnings)
@@ -34,11 +35,12 @@ flowchart LR
     C21 --> C3["Ch 03 · Prompt Frameworks for QA<br/>STAR, CLEAR, CRISP -> plan, cases, bug"]
     C3 --> C31["Ch 03.1 · Reusable Prompt Templates<br/>6 fill-in-the-blank QA prompts"]
     C31 --> C32["Ch 03.2 · Context Files<br/>project, feature, testing, constraints"]
-    C32 --> C4["Ch 04 · Jira Test Plan AI Agent<br/>React + Express app on Vercel"]
+    C32 --> C33["Ch 03.3 · QA Daily Task Prompts<br/>5 jobs x 4 frameworks = 20 prompts"]
+    C33 --> C4["Ch 04 · Jira Test Plan AI Agent<br/>React + Express app on Vercel"]
     C4 --> C5["Ch 05 · n8n Jira Agent<br/>same job, no-code workflow"]
 
     classDef done fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
-    class C0,C1,C2,C21,C3,C31,C32,C4,C5 done
+    class C0,C1,C2,C21,C3,C31,C32,C33,C4,C5 done
 ```
 
 ---
@@ -54,6 +56,7 @@ flowchart LR
 | 03 | [Prompt Frameworks for QA](Chapter_03_Prompt_Engineering_QA/) | Three prompt frameworks for the VWO login page: STAR -> test plan, CLEAR -> 10 test cases, CRISP -> one bug report | Prompts (Markdown) + Word outputs | ✅ |
 | 03.1 | [Reusable QA Prompt Templates](Chapter_03_Prompt_Engineering_QA/01_reuse-templates/) | Six fill-in-the-blank prompts: basic, PRD-based, API, negative, security and regression test cases | Prompt templates (Markdown) | ✅ |
 | 03.2 | [Context Files](Chapter_03_Prompt_Engineering_QA/00_context-vwo/) | Four context files (project, feature, testing, constraints) you fill once and paste above any prompt | Context templates (Markdown) | ✅ |
+| 03.3 | [QA Daily Task Prompts](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/) | 20 ready-to-run prompts for the five everyday QA jobs (requirement analysis, test case design, RTM, UI/API testing, automation code), each in STAR, CLEAR, CRISP and RICE-POT | Prompts (Markdown) | ✅ |
 | 04 | [Jira Test Plan AI Agent](Chapter_04_AI_Agents_Basics/VIBE_CODING/01_Intelligent_Test_Planning_AIAgent/) | A web app vibe-coded from a RICE-POT prompt: enter a Jira ID, get a test plan built on the template. [Live demo](https://ai5x-testplanaigent.vercel.app) | React + Express + Groq / Ollama, on Vercel | ✅ |
 | 05 | [n8n Jira Test Plan Agent](Chapter_05_AIAgents_n8n/01_JIRAAIAgent.json) | The same Jira -> test plan job as a 4-node n8n workflow: chat trigger, AI Agent, Groq model, Jira tool | n8n workflow export (JSON) | ✅ |
 
@@ -112,6 +115,12 @@ AITesterBlueprint5x/
 │   │   ├── Template4_Negative_TC.md         # negative cases only
 │   │   ├── Template5_Security_TC.md         # OWASP-style checks, no real payloads
 │   │   └── Template6_Regression_Test_Suite.md   # end-to-end regression suite with time estimates
+│   ├── 02_QA_DailyTask_Prompts/             # 5 QA jobs x 4 frameworks = 20 ready-to-run prompts
+│   │   ├── 01_Requirement_Analysis/         # star, clear, crisp, ricepot variants
+│   │   ├── 02_TestCase_Design/
+│   │   ├── 03_RTM/
+│   │   ├── 04_UI_API_Testing/
+│   │   └── 05_Automation_CodeGeneration/
 │   └── output/
 │       ├── VWO_Login_Test_Plan.md / .docx   # STAR output (Markdown source + Word)
 │       ├── VWO_Login_Test_Cases.docx        # CLEAR output: 10 cases, all "Not Run"
@@ -140,7 +149,7 @@ AITesterBlueprint5x/
 ## 🚀 Getting started
 
 ```bash
-git clone https://github.com/PramodDutta/AITesterBlueprint5x.git
+git clone https://github.com/VanshdeepKewlani/AITesterBlueprint5x.git
 cd AITesterBlueprint5x
 
 # Chapter 01: no build step, just open the guide
@@ -616,6 +625,57 @@ TASK: Generate 8 test cases for VWO Login using Template 1's format.
 ```
 
 **What to check:** the empty-field message is not in the context, so those rows must say "Not specified in requirements" or "[NEEDS CLARIFICATION]", and every "[ASSUMPTION]" in the output is a question for the Product Owner.
+
+---
+
+### 03.3 · QA Daily Task Prompts
+
+**Concept:** [02_QA_DailyTask_Prompts/](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/) applies the four prompt frameworks to the five jobs a tester does every sprint: [requirement analysis](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/01_Requirement_Analysis/), [test case design](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/02_TestCase_Design/), [RTM](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/03_RTM/), [UI / API testing](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/04_UI_API_Testing/) and [automation code generation](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/05_Automation_CodeGeneration/). Each job ships as four ready-to-run alternatives (STAR, CLEAR, CRISP, RICE-POT), 20 prompts in total, and all follow the same routine: replace the `[bracketed]` placeholders, paste your input, run.
+
+**Why:** Chapter 03 matches one framework to one document. Real sprints need five artifacts from the same feature, and each fails in its own way: an unclear requirement turns into an invented rule in the test cases, an unlinked test case turns into a coverage hole in the RTM, and a guessed locator turns into a flaky automation test. With every framework for every job, you pick the shape that fits the input instead of rewriting a prompt.
+
+**Q&A: why use this?**
+- **Q: When do I reach for it?** A: When a task lands and you want a first draft in your team's format without writing the prompt. Open the job folder, then the framework that suits your input: STAR for a short story, CLEAR when you want a worked example, CRISP when the output needs one fixed shape, RICE-POT when you need tight parameters and guardrails.
+- **Q: What does it replace?** A: Retyping the Chapter 03 prompts for every new request, and the "write test cases for X" prompt that returns a different table each run.
+- **Q: What's the gotcha?** A: The four prompts in a folder are alternatives, not stages of one workflow, and none of them remembers the previous one. The jobs chain, not the frameworks: paste the testable conditions from Requirement Analysis into Test Case Design, the cases into RTM and UI / API Testing, then the scenarios into Automation Code Generation. Every gap is marked ("Assumption", "Question", "TODO: verify locator") but it stays yours to resolve, and no prompt reads your Jira or your code unless you paste it.
+
+```mermaid
+flowchart LR
+    R["Requirements / user stories"] --> A["01 · Requirement Analysis<br/>testable conditions"]
+    A --> C["02 · Test Case Design<br/>test cases"]
+    C --> M["03 · RTM<br/>coverage, gaps, metrics"]
+    C --> U["04 · UI / API Testing<br/>executable scenarios"]
+    U --> G["05 · Automation Code Generation<br/>page objects + tests"]
+    M --> G
+
+    classDef guard fill:#fff3e0,stroke:#ef6c00,color:#e65100
+    class G guard
+```
+
+**The five jobs, each in four frameworks**
+
+| # | Job | What comes out | Prompts |
+|:-:|:----|:---------------|:--------|
+| 01 | [Requirement Analysis](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/01_Requirement_Analysis/) | Testability table per requirement, clarification questions grouped by owner, risk summary, readiness verdict | [STAR](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/01_Requirement_Analysis/star-01-requirement-analysis-prompt.md) · [CLEAR](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/01_Requirement_Analysis/clear-01-requirement-analysis-prompt.md) · [CRISP](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/01_Requirement_Analysis/crisp-01-requirement-analysis-prompt.md) · [RICE-POT](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/01_Requirement_Analysis/01-requirement-analysis-ricepot-prompt.md) |
+| 02 | [Test Case Design](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/02_TestCase_Design/) | Atomic test cases with steps, expected results, requirement link, priority and technique, plus a coverage summary | [STAR](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/02_TestCase_Design/star-02-test-case-design-prompt.md) · [CLEAR](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/02_TestCase_Design/clear-02-test-case-design-prompt.md) · [CRISP](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/02_TestCase_Design/crisp-02-test-case-design-prompt.md) · [RICE-POT](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/02_TestCase_Design/02-test-case-design-ricepot-prompt.md) |
+| 03 | [RTM](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/03_RTM/) | Requirement-to-test-case matrix with execution status, defects, coverage status, metrics and a prioritized gap list | [STAR](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/03_RTM/star-03-rtm-prompt.md) · [CLEAR](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/03_RTM/clear-03-rtm-prompt.md) · [CRISP](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/03_RTM/crisp-03-rtm-prompt.md) · [RICE-POT](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/03_RTM/03-rtm-ricepot-prompt.md) |
+| 04 | [UI / API Testing](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/04_UI_API_Testing/) | Executable UI and API scenarios with visible result or status code, priority, and an automate Yes / No flag | [STAR](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/04_UI_API_Testing/star-04-ui-api-testing-prompt.md) · [CLEAR](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/04_UI_API_Testing/clear-04-ui-api-testing-prompt.md) · [CRISP](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/04_UI_API_Testing/crisp-04-ui-api-testing-prompt.md) · [RICE-POT](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/04_UI_API_Testing/04-ui-api-testing-ricepot-prompt.md) |
+| 05 | [Automation Code Generation](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/05_Automation_CodeGeneration/) | Page objects or API clients, test specs, test data, run commands and a pre-run checklist that fits your framework | [STAR](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/05_Automation_CodeGeneration/star-05-automation-code-generation-prompt.md) · [CLEAR](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/05_Automation_CodeGeneration/clear-05-automation-code-generation-prompt.md) · [CRISP](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/05_Automation_CodeGeneration/crisp-05-automation-code-generation-prompt.md) · [RICE-POT](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/05_Automation_CodeGeneration/05-automation-code-generation-ricepot-prompt.md) |
+
+**Code sample:** the parameter block from [the RICE-POT requirement analysis prompt](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/01_Requirement_Analysis/01-requirement-analysis-ricepot-prompt.md), the part that stops the model inventing rules before test design starts. Paste the full prompt with your requirements.
+
+```text
+# PARAMETERS
+- Analyze every requirement individually; do not skip any.
+- Use requirement IDs (REQ-01, REQ-02...) exactly as given. If none are given, assign them.
+- Mark anything not stated in the requirements as "Assumption" or "Question", never as fact.
+- Limit clarification questions to those that would change testing or design decisions.
+- Prioritize by risk: list High-risk requirements first in the summary.
+- Maximum [e.g., 3] testable conditions per requirement in the table; mention extras as "additional scenarios".
+- Do not invent business rules, numbers or system behavior.
+```
+
+**What to check:** feed the requirement-analysis prompts a story that never states its error messages. The Gaps / Ambiguities column and the questions should carry that, and no variant should invent a message. Then paste its testable conditions into Test Case Design and confirm every case carries a requirement ID back to the input, with no rule that was not in the source.
 
 ---
 
