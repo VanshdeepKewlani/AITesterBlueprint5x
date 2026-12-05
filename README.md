@@ -80,6 +80,7 @@ flowchart LR
 | 03.3 | [QA Daily Task Prompts](Chapter_03_Prompt_Engineering_QA/02_QA_DailyTask_Prompts/) | 20 ready-to-run prompts for the five everyday QA jobs (requirement analysis, test case design, RTM, UI/API testing, automation code), each in STAR, CLEAR, CRISP and RICE-POT | Prompts (Markdown) | ✅ |
 | 03.5 | [Job Fit: Resume + JD Prompt](Chapter_03.5_JobFit/Prompt_Resume_JD.md) | A RICE-POT prompt that scores your resume, asks for missing facts once, maps it against a job description and rewrites it without inventing anything | Prompt (Markdown) | ✅ |
 | 03.5.1 | [Local-first Job Tracker](Chapter_03.5_JobFit/job-tracker/) | A Kanban job tracker vibe-coded from one prompt: 6 status columns, drag and drop, search, dark mode, JSON backup. [Live demo](https://job-tracker-umber-pi.vercel.app) | React + Vite + Tailwind + IndexedDB, on Vercel | ✅ |
+| 03.5.1 (V2) | [Expanded Job Search Tracker](Chapter_03.5_JobFit/job-tracker-v2/) | A richer local-first workspace with Today, Workbench, All jobs and Insights views, follow-up reminders, interviews, contacts, offer comparison and backups | React + Vite + Tailwind + IndexedDB | ✅ |
 | 03.5.2 | [LinkedIn Post Agent](Chapter_03.5_JobFit/linkedin-post-agent/) | Give a topic; a LangChain agent drafts a LinkedIn post, image prompt, two alternative hooks, first comment and review notes. Also shipped as a [zip](Chapter_03.5_JobFit/linkedin-post-agent.zip) | Python CLI + Agent Skill, Groq / Ollama | ✅ |
 | 03.5.3 | [Content Forge V2](Chapter_03.5_JobFit/content-forge/) | The LinkedIn agent upgraded: one topic -> a LinkedIn post, a 1080x1920 Instagram poster PNG rendered locally, and a Medium article draft. Also shipped as a [zip](Chapter_03.5_JobFit/content-forge-v2.zip) | Python CLI + Agent Skill + Pillow, Groq / Ollama | ✅ |
 | 04 | [Jira Test Plan AI Agent](Chapter_04_AI_Agents_Basics/VIBE_CODING/01_Intelligent_Test_Planning_AIAgent/) | A web app vibe-coded from a RICE-POT prompt: enter a Jira ID, get a test plan built on the template. [Live demo](https://ai5x-testplanaigent.vercel.app) | React + Express + Groq / Ollama, on Vercel | ✅ |
@@ -161,9 +162,15 @@ AITesterBlueprint5x/
 ├── Chapter_03.5_JobFit/
 │   ├── Prompt_Resume_JD.md                  # RICE-POT: review resume -> collect facts -> JD gap table -> tailored resume
 │   ├── Prompt_JobTracker.md                 # the prompt the job tracker was built from
+│   ├── Prompt_JobTracker_v2.md               # phased specification for the expanded tracker
+│   ├── Prompt_JobTracker_v3.md               # dashboard design brief
 │   ├── job-tracker/                         # React + Vite + Tailwind kanban, data in IndexedDB
 │   │   ├── src/App.jsx                      # board, columns, cards, add/edit form, export/import
 │   │   └── src/db.js                        # idb wrapper: getJobs, saveJob, deleteJob, replaceAll
+│   ├── job-tracker-v2/                      # expanded local-first tracker with pipeline, reminders and insights
+│   │   ├── src/components/                  # Today, board, application table, detail panel, analytics
+│   │   ├── src/db/index.js                  # IndexedDB schema, migrations and stores
+│   │   └── README.md                        # features, local setup and backup behavior
 │   ├── linkedin-post-agent/                 # Python CLI: topic -> post, image prompt, hooks, review notes
 │   │   ├── agent.py                         # LangChain create_agent + Pydantic output schema
 │   │   ├── skills/linkedin-content/         # portable SKILL.md + style references
@@ -238,6 +245,10 @@ mvn clean test
 # Chapter 03.5: job tracker (Node 22+), no keys, data stays in your browser
 cd Chapter_03.5_JobFit/job-tracker
 npm install && npm run dev    # http://localhost:5173
+
+# Chapter 03.5: expanded job tracker (Node 22+), no keys, data stays in your browser
+cd Chapter_03.5_JobFit/job-tracker-v2
+npm install && npm run dev
 
 # Chapter 03.5: LinkedIn post agent (uv + Python 3.12), set GROQ_API_KEY in .env or use --provider ollama
 cd Chapter_03.5_JobFit/linkedin-post-agent
@@ -862,6 +873,12 @@ export async function replaceAll(jobs) {
 ```
 
 **What to check:** add a job, drag it to Interview, reload the page, and the card is still in Interview. Then press Save on an empty form and confirm "Company is required" and "Role is required" appear. A test that drags with Playwright's `dragTo()` won't move the card, because dnd-kit needs several small mouse moves; use `page.mouse.move(x, y, { steps: 20 })` instead.
+
+#### Expanded tracker (V2)
+
+The [expanded tracker prompt](Chapter_03.5_JobFit/Prompt_JobTracker_v2.md) specifies a phased build for the full job-search workflow. The app in [job-tracker-v2](Chapter_03.5_JobFit/job-tracker-v2/) opens to a **Today** action queue, with a **Workbench** pipeline, searchable **All jobs** table and **Insights** view. It adds follow-up reminders, contacts, interview scheduling and calendar export, reusable message templates, offer comparison, resume storage, weekly review, import/export and archive/restore. All records stay in browser IndexedDB; there is no backend. The v2 app uses a separate database from the original tracker.
+
+To run it, use the `job-tracker-v2` command in [Getting started](#-getting-started). Its own [README](Chapter_03.5_JobFit/job-tracker-v2/README.md) documents the views, data model and backup workflow.
 
 ---
 

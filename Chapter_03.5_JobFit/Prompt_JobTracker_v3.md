@@ -1,0 +1,1 @@
+Design a dashboard for job search tracker. Make it professional and with realistic buttons. Take inspiration from the best job search trackers available on the Internet and design this tracker for me
